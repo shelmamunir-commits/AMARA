@@ -51,10 +51,20 @@ class StandardAnonymousReport(BaseReport):
 class SilentEmergencyAlert(BaseReport):
     """Sub-class untuk pemicu darurat senyap saat Duress PIN atau tombol SOS ditekan."""
 
-    def __init__(self, location: LocationCoordinate, audio_snippet_ref: Optional[str] = None):
+    def __init__(
+        self,
+        location: LocationCoordinate,
+        audio_snippet_ref: Optional[str] = None,
+        simulated: bool = True,
+    ):
         super().__init__(reporter_alias="DARURAT_SENYAP")
         self.__location: LocationCoordinate = location
-        self.__audio_snippet_ref: str = audio_snippet_ref or "ambient_rec_01.enc"
+        self.__audio_snippet_ref: str = audio_snippet_ref or ""
+        self.__simulated: bool = simulated
+
+    @property
+    def simulated(self) -> bool:
+        return self.__simulated
 
     def validate(self) -> bool:
         if self.__location is None:
@@ -65,12 +75,14 @@ class SilentEmergencyAlert(BaseReport):
         """Polymorphism: Kirim koordinat & bukti audio secara senyap tanpa antarmuka krisis."""
         self.validate()
         self.mark_as_encrypted()
+        status = "SIMULASI_TERSIMPAN_LOKAL" if self.__simulated else "TERKIRIM_SENYAP_KE_MITRA"
         return {
             "report_id": self.report_id,
             "type": "SILENT_DURESS_SOS",
             "timestamp": self.created_at,
             "gps": self.__location.format_gps(),
             "audio_evidence": self.__audio_snippet_ref,
-            "status": "TERKIRIM_SENYAP_KE_MITRA",
+            "status": status,
+            "simulation": self.__simulated,
             "encrypted": self.is_encrypted,
         }

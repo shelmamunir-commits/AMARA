@@ -1,0 +1,62 @@
+[
+  {
+    "name": "SAPA 129",
+    "category": "Hotline Nasional",
+    "contact": "129",
+    "is_24_hours": true,
+    "whatsapp": "628111129129",
+    "url": "https://laporsapa129.kemenpppa.go.id/",
+    "verified_at": "2026-12",
+    "notes": "Telepon 129 atau WhatsApp 08111-129-129. Layanan pengaduan kekerasan terhadap perempuan dan anak."
+  },
+  {
+    "name": "Komnas Perempuan",
+    "category": "Pengaduan dan Pendampingan",
+    "contact": "021-3903963",
+    "is_24_hours": false,
+    "whatsapp": null,
+    "url": "https://komnasperempuan.go.id/",
+    "verified_at": "2026-12",
+    "notes": "Pengaduan dapat dilakukan melalui telepon atau surel. Jam layanan dapat berubah."
+  },
+  {
+    "name": "LBH APIK",
+    "category": "Bantuan Hukum",
+    "contact": "0813-8882-2669",
+    "is_24_hours": false,
+    "whatsapp": "6281388822669",
+    "url": "https://lbhapik.or.id/",
+    "verified_at": "2026-12",
+    "notes": "Bantuan hukum dan pendampingan bagi korban kekerasan."
+  },
+  {
+    "name": "Yayasan Pulih",
+    "category": "Konseling Psikologis",
+    "contact": "021-78842580",
+    "is_24_hours": false,
+    "whatsapp": null,
+    "url": "https://yayasanpulih.org/",
+    "verified_at": "2026-12",
+    "notes": "Layanan konseling dan pendampingan psikologis."
+  },
+  {
+    "name": "UPTD PPA Setempat",
+    "category": "Layanan Perlindungan Terpadu",
+    "contact": "112",
+    "is_24_hours": true,
+    "whatsapp": null,
+    "url": "https://direktorilayananppa.kemenpppa.go.id/",
+    "verified_at": "2026-12",
+    "notes": "Gunakan direktori resmi untuk menemukan UPTD PPA di kota atau kabupatenmu."
+  },
+  {
+    "name": "Kepolisian",
+    "category": "Darurat",
+    "contact": "110",
+    "is_24_hours": true,
+    "whatsapp": null,
+    "url": "",
+    "verified_at": "2026-12",
+    "notes": "Gunakan 110 untuk keadaan darurat. Jika tidak memungkinkan, cari tempat aman terlebih dahulu."
+  }
+]

@@ -1,4 +1,12 @@
 __pycache__/
 *.pyc
+.DS_Store
 data/*.enc
+data/savegame.json
+data/config.json
+data/township_save.json
+data/township_save.json.tmp
+data/.vault-*
+data/.store-*
+
 

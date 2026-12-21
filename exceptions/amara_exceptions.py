@@ -30,3 +30,18 @@ class PartnerDirectoryNotFoundError(AmaraBaseError):
     def __init__(self, institution_name: str):
         message = f"Lembaga pendamping '{institution_name}' tidak ditemukan dalam direktori terverifikasi."
         super().__init__(message)
+
+
+class VaultLockedError(AmaraBaseError):
+    def __init__(self, message: str = "Ruang aman masih terkunci. Buka dengan PIN terlebih dahulu."):
+        super().__init__(message)
+
+
+class SafetyPlanValidationError(AmaraBaseError):
+    def __init__(self, message: str = "Rencana aman belum berisi informasi apa pun."):
+        super().__init__(message)
+
+
+class GameSaveError(AmaraBaseError):
+    def __init__(self, message: str = "Progress game tidak dapat disimpan atau dibaca."):
+        super().__init__(message)
