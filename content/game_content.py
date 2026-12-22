@@ -135,10 +135,6 @@ DECOY_ENTRIES = [
     "Mercusuar tua di tepi desa masih menyala setiap malam.",
 ]
 
-# --- Survei kondisi kebun & cuaca -----------------------------------------
-# Teks yang tampil adalah metafora pertanian; nilai "code" adalah kode
-# kategori asli yang dipakai StandardAnonymousReport. Jangan mengganti kode
-# tanpa migrasi catatan lama: GUI dan penyimpanan bergantung pada kode ini.
 CANONICAL_VIOLENCE_TYPES = (
     "Kekerasan Fisik",
     "Kekerasan Psikis / Verbal",
@@ -148,8 +144,6 @@ CANONICAL_VIOLENCE_TYPES = (
     "Lainnya",
 )
 
-# Kode pendek dipakai versi lama township/safe_room.py. Tetap diterima agar
-# catatan tersimpan lama masih terbaca setelah perubahan tampilan.
 SHORT_TO_CANONICAL = {
     "Fisik": "Kekerasan Fisik",
     "Psikis / Verbal": "Kekerasan Psikis / Verbal",
@@ -187,22 +181,17 @@ SURVEY_URGENCY_PROMPT = "Seberapa cepat bantuan panen dibutuhkan?"
 URGENCY_NOTE_PREFIX = "Catatan panen:"
 CHRONOLOGY_LIMIT = 900
 
-
 def canonical_code(value: str) -> str:
-    """Kembalikan kode kategori asli, termasuk untuk kode pendek versi lama."""
     if value in CANONICAL_VIOLENCE_TYPES:
         return value
     return SHORT_TO_CANONICAL.get(value, value)
 
-
 def survey_label(value: str) -> str:
-    """Label diegetik untuk ditampilkan; kode asli dipakai di backend."""
     code = canonical_code(value)
     for item in SURVEY_TYPES:
         if item["code"] == code:
             return item["label"]
     return code
-
 
 def urgency_label(value: str) -> str:
     for item in SURVEY_URGENCY:
@@ -210,9 +199,7 @@ def urgency_label(value: str) -> str:
             return item["label"]
     return ""
 
-
 def append_urgency_note(chronology: str, urgency: str, limit: int = CHRONOLOGY_LIMIT) -> str:
-    """Sisipkan urgensi ke narasi, bukan ke kolom model baru."""
     label = urgency_label(urgency)
     base = chronology.strip()
     if not label:
