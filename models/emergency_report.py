@@ -5,7 +5,6 @@ from exceptions.amara_exceptions import ReportValidationError
 
 
 class StandardAnonymousReport(BaseReport):
-    """Sub-class untuk pelaporan anonim bertahap (Step 1-5)."""
 
     def __init__(self, violence_types: List[str], chronology: str, reporter_alias: str = "Anonim"):
         super().__init__(reporter_alias)
@@ -34,7 +33,6 @@ class StandardAnonymousReport(BaseReport):
         return True
 
     def execute_protocol(self) -> dict:
-        """Polymorphism: Validasi narasi dan siapkan payload terenkripsi."""
         self.validate()
         self.mark_as_encrypted()
         return {
@@ -49,8 +47,6 @@ class StandardAnonymousReport(BaseReport):
 
 
 class SilentEmergencyAlert(BaseReport):
-    """Sub-class untuk pemicu darurat senyap saat Duress PIN atau tombol SOS ditekan."""
-
     def __init__(
         self,
         location: LocationCoordinate,
@@ -72,7 +68,6 @@ class SilentEmergencyAlert(BaseReport):
         return True
 
     def execute_protocol(self) -> dict:
-        """Polymorphism: Kirim koordinat & bukti audio secara senyap tanpa antarmuka krisis."""
         self.validate()
         self.mark_as_encrypted()
         status = "SIMULASI_TERSIMPAN_LOKAL" if self.__simulated else "TERKIRIM_SENYAP_KE_MITRA"
