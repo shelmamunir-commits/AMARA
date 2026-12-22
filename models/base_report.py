@@ -32,5 +32,4 @@ class BaseReport(ABC):
 
     @abstractmethod
     def execute_protocol(self) -> dict:
-        """Wajib di-override untuk mengeksekusi alur pengiriman (Polymorphism)."""
         pass
