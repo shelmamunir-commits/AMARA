@@ -1,7 +1,6 @@
 import tkinter as tk
 import webbrowser
 from tkinter import messagebox, ttk
-
 from content.game_content import (
     DECOY_ENTRIES,
     SURVEY_CONDITION_LABEL,
@@ -21,7 +20,6 @@ from models.emergency_report import StandardAnonymousReport
 from models.safety_plan import SafetyPlan, SafetyPlanReport, TrustedContact
 
 SURVEY_LABEL_TO_CODE = {item["label"]: item["code"] for item in SURVEY_TYPES}
-
 
 class JournalLockDialog(tk.Toplevel):
     def __init__(self, parent, game, on_primary, on_decoy):
@@ -112,7 +110,6 @@ class JournalLockDialog(tk.Toplevel):
             self.on_primary()
         else:
             self.on_decoy()
-
 
 class SafeRoomScreen(tk.Frame):
     def __init__(self, master, app, controller, game):
