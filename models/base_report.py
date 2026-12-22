@@ -4,7 +4,6 @@ import uuid
 
 
 class BaseReport(ABC):
-    """Abstract Base Class untuk seluruh mekanisme pelaporan AMARA."""
 
     def __init__(self, reporter_alias: str = "Anonim"):
         self.__report_id: str = f"AMR-{uuid.uuid4().hex[:8].upper()}"
@@ -14,7 +13,6 @@ class BaseReport(ABC):
 
     @property
     def report_id(self) -> str:
-        """Getter untuk ID laporan (read-only)."""
         return self.__report_id
 
     @property
@@ -30,7 +28,6 @@ class BaseReport(ABC):
 
     @abstractmethod
     def validate(self) -> bool:
-        """Wajib di-override oleh subclass untuk memvalidasi kelengkapan laporan."""
         pass
 
     @abstractmethod
