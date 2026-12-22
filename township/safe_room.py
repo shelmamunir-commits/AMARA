@@ -35,7 +35,6 @@ from township.theme import (
     wrap_text,
 )
 
-# Label diegetik tampil di UI; code tetap kode kategori asli di vault.
 SURVEY_CHOICES = [(item["label"], item["code"]) for item in SURVEY_TYPES]
 
 TABS = [
@@ -47,13 +46,11 @@ TABS = [
     ("privasi", "Privasi", "gear"),
 ]
 
-
 def draw_lines(surface: pygame.Surface, lines: List[str], x: int, y: int, size: int, color, line_gap: int = 4, bold: bool = False) -> int:
     for line in lines:
         text(surface, line, (x, y), size, color, bold=bold)
         y += get_font(size, bold).get_linesize() + line_gap
     return y
-
 
 def wrap_value(value: str, size: int, max_width: int, bold: bool = False) -> List[str]:
     lines: List[str] = []
@@ -63,7 +60,6 @@ def wrap_value(value: str, size: int, max_width: int, bold: bool = False) -> Lis
             continue
         lines.extend(wrap_text(paragraph, size, max_width, bold))
     return lines
-
 
 class JournalLock:
     def __init__(self, app: Any, controller: Any) -> None:
@@ -163,7 +159,6 @@ class JournalLock:
     def backspace(self) -> None:
         self.pin = self.pin[:-1]
         self.error = ""
-
 
 class SafeRoom:
     def __init__(self, app: Any, controller: Any, game: Any) -> None:
@@ -453,7 +448,6 @@ class SafeRoom:
         page_count = max(1, (len(self.saved_reports) + 2) // 3)
         self.report_page = max(0, min(page_count - 1, self.report_page + direction))
 
-    
     def draw_services_tab(self, content: pygame.Rect) -> None:
         text(
             self.app.screen,
