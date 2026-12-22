@@ -1,7 +1,5 @@
 import tkinter as tk
-
 from gui.theme import COLORS, ThemedButton, font
-
 
 class DialogueBox(tk.Frame):
     def __init__(self, master, on_close):
