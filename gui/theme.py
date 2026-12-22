@@ -35,9 +35,7 @@ COLORS = {
 
 FONT_FAMILY = "Poppins"
 
-# Ukuran huruf dalam piksel (nilai negatif di Tk), supaya sama di Mac dan Windows.
 PIXEL_SIZES = {8: 13, 9: 14, 10: 15, 11: 16, 12: 17, 13: 18, 14: 19, 15: 20, 16: 21, 17: 23, 18: 24, 20: 26, 21: 27, 22: 28}
-
 
 def font(size: int = 12, bold: bool = False, italic: bool = False):
     size = -PIXEL_SIZES.get(size, size)
@@ -49,7 +47,6 @@ def font(size: int = 12, bold: bool = False, italic: bool = False):
     if style:
         return (FONT_FAMILY, size, " ".join(style))
     return (FONT_FAMILY, size)
-
 
 class ThemedButton(tk.Label):
     def __init__(
@@ -118,7 +115,6 @@ class ThemedButton(tk.Label):
             fg=self._fg if enabled else COLORS["muted"],
         )
 
-
 class Card(tk.Frame):
     def __init__(self, master, bg=None, border=None, padx=0, pady=0):
         super().__init__(
@@ -130,7 +126,6 @@ class Card(tk.Frame):
             padx=padx,
             pady=pady,
         )
-
 
 class ScrollFrame(tk.Frame):
     def __init__(self, master, bg=None):
@@ -169,7 +164,6 @@ class ScrollFrame(tk.Frame):
             return
         up = event.num == 4 or event.delta > 0
         self.canvas.yview_scroll(-2 if up else 2, "units")
-
 
 class TabView(tk.Frame):
     def __init__(self, master, tabs, bg=None, active_bg=None, idle_bg=None):
@@ -223,7 +217,6 @@ class TabView(tk.Frame):
             else:
                 button.set_colors(self._idle_bg, COLORS["ink"], COLORS["gold_light"])
         self._active = key
-
 
 def center_window(window: tk.Toplevel, parent: tk.Misc, width: int, height: int) -> None:
     parent.update_idletasks()
