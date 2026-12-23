@@ -22,14 +22,11 @@ KEY_LEN = 64
 HAS_SCRYPT = hasattr(hashlib, "scrypt")
 KDF_NAME = "scrypt" if HAS_SCRYPT else "pbkdf2"
 
-
 def _b64_encode(value: bytes) -> str:
     return base64.b64encode(value).decode("ascii")
 
-
 def _b64_decode(value: str) -> bytes:
     return base64.b64decode(value.encode("ascii"))
-
 
 class VaultCipher:
     def __init__(self, password: str):
