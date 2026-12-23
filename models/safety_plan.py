@@ -5,7 +5,6 @@ from typing import Any, Dict, List
 from exceptions.amara_exceptions import SafetyPlanValidationError
 from models.base_report import BaseReport
 
-
 @dataclass
 class TrustedContact:
     name: str
@@ -33,7 +32,6 @@ class TrustedContact:
     def label(self) -> str:
         suffix = f" ({self.relation})" if self.relation else ""
         return f"{self.name}{suffix} - {self.phone}"
-
 
 @dataclass
 class SafetyPlan:
@@ -86,7 +84,6 @@ class SafetyPlan:
             len(self.safe_places),
             len(self.documents),
         )
-
 
 class SafetyPlanReport(BaseReport):
     def __init__(self, plan: SafetyPlan):
