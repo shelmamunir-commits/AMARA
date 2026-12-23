@@ -1,5 +1,4 @@
 from typing import Any, Dict, Optional
-
 from content.game_content import (
     QUEST_REQUIREMENTS,
     QUEST_REWARD_COINS,
@@ -9,7 +8,6 @@ from models.emergency_report import SilentEmergencyAlert
 from models.support_partner import LocationCoordinate
 from services.security_manager import AmaraSessionController
 from services.storage_handler import GameSaveStore
-
 
 class GameState:
     def __init__(self):
@@ -72,7 +70,6 @@ class GameState:
         if isinstance(flags, dict):
             state.flags = dict(flags)
         return state
-
 
 class DisguisedGameService:
     def __init__(self, controller: AmaraSessionController, storage_dir: str = "data"):
