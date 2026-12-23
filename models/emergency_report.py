@@ -3,9 +3,7 @@ from models.base_report import BaseReport
 from models.support_partner import LocationCoordinate
 from exceptions.amara_exceptions import ReportValidationError
 
-
 class StandardAnonymousReport(BaseReport):
-
     def __init__(self, violence_types: List[str], chronology: str, reporter_alias: str = "Anonim"):
         super().__init__(reporter_alias)
         self.__violence_types: List[str] = violence_types
@@ -44,7 +42,6 @@ class StandardAnonymousReport(BaseReport):
             "chronology": self.__chronology,
             "encrypted": self.is_encrypted,
         }
-
 
 class SilentEmergencyAlert(BaseReport):
     def __init__(
