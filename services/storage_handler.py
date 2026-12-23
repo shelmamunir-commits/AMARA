@@ -2,10 +2,8 @@ import json
 import os
 import tempfile
 from typing import List, Optional
-
 from exceptions.amara_exceptions import GameSaveError, ZeroFootprintStorageError
 from services.crypto_service import VaultCipher
-
 
 class EncryptedVault:
     def __init__(self, storage_dir: str = "data", filename: str = "vault.enc", password: str = "amara"):
@@ -83,7 +81,6 @@ class EncryptedVault:
         except OSError as exc:
             raise ZeroFootprintStorageError(f"Gagal menghapus vault: {exc}") from exc
 
-
 class JsonStore:
     def __init__(self, storage_dir: str = "data", filename: str = "store.json"):
         self.__storage_dir = storage_dir
@@ -129,15 +126,12 @@ class JsonStore:
         except OSError as exc:
             raise GameSaveError(f"Gagal menghapus data: {exc}") from exc
 
-
 class GameSaveStore(JsonStore):
     def __init__(self, storage_dir: str = "data", filename: str = "savegame.json"):
         super().__init__(storage_dir, filename)
 
-
 class ConfigStore(JsonStore):
     def __init__(self, storage_dir: str = "data", filename: str = "config.json"):
         super().__init__(storage_dir, filename)
-
 
 ZeroFootprintStorage = EncryptedVault
