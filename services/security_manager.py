@@ -24,14 +24,11 @@ PIN_PBKDF2_ITERATIONS = 200000
 HAS_SCRYPT = hasattr(hashlib, "scrypt")
 MAX_FAILED_ATTEMPTS = 5
 
-
 def _b64_encode(value: bytes) -> str:
     return base64.b64encode(value).decode("ascii")
 
-
 def _b64_decode(value: str) -> bytes:
     return base64.b64decode(value.encode("ascii"))
-
 
 def _hash_pin(pin: str) -> str:
     salt = secrets.token_bytes(16)
@@ -63,7 +60,6 @@ def _hash_pin(pin: str) -> str:
         _b64_encode(salt),
         _b64_encode(digest),
     )
-
 
 def _verify_pin(pin: str, stored: str) -> bool:
     try:
@@ -97,7 +93,6 @@ def _verify_pin(pin: str, stored: str) -> bool:
         return hmac.compare_digest(actual, expected)
     except Exception:
         return False
-
 
 class SecurityVault:
     def __init__(self, primary_pin: str, duress_pin: str):
@@ -137,7 +132,6 @@ class SecurityVault:
     @property
     def failed_attempts(self) -> int:
         return self.__failed_attempts
-
 
 class AmaraSessionController:
     def __init__(
