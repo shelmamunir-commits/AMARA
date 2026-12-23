@@ -1,25 +1,3 @@
-"""Perekaman audio lokal AMARA dengan fallback aman.
-
-Default: modul ini TIDAK membuka mikrofon. Klik matahari tetap menghasilkan
-file WAV hening selama 15 detik sebagai simulasi lokal; tidak ada upload,
-tidak ada klaim terkirim, dan tidak ada nama file "rekaman"/"bukti".
-
-Mikrofon asli bersifat opt-in eksplisit lewat env var:
-
-    # PowerShell
-    $env:AMARA_AUDIO_OPT_IN = "1"; python main_township.py
-
-    # CMD
-    set AMARA_AUDIO_OPT_IN=1 && python main_township.py
-
-    # Bash
-    AMARA_AUDIO_OPT_IN=1 python main_township.py
-
-Jika env var tidak diset, atau library/microphone tidak tersedia, backend
-fallback menulis WAV hening dan thread tetap berjalan selama durasi yang
-diminta. Status laporan tetap SIMULASI_TERSIMPAN_LOKAL.
-"""
-
 import os
 import threading
 import time
@@ -37,7 +15,6 @@ FILENAME_PREFIX = "cuaca_pagi"
 TRANSMISSION_STATUS = "SIMULASI_TERSIMPAN_LOKAL"
 _OPT_IN_VALUES = {"1", "true", "yes", "on"}
 
-
 @dataclass(frozen=True)
 class AudioCaptureResult:
     path: str
@@ -47,7 +24,6 @@ class AudioCaptureResult:
     duration_seconds: float
     status: str = TRANSMISSION_STATUS
     error: Optional[str] = None
-
 
 @dataclass
 class CaptureHandle:
@@ -66,10 +42,7 @@ class CaptureHandle:
     def done(self) -> bool:
         return self._event.is_set()
 
-
 class SoundDeviceBackend:
-    """Backend mikrofon opsional; hanya dipakai saat opt-in dan terpasang."""
-
     def __init__(self, sample_rate: int, channels: int) -> None:
         try:
             import sounddevice
@@ -92,8 +65,6 @@ class SoundDeviceBackend:
 
 
 class PyAudioBackend:
-    """Backend mikrofon cadangan; juga hanya dipakai saat opt-in."""
-
     def __init__(self, sample_rate: int, channels: int) -> None:
         try:
             import pyaudio
@@ -126,10 +97,7 @@ class PyAudioBackend:
     def close(self) -> None:
         self._pyaudio.terminate()
 
-
 class AmbientAudioRecorder:
-    """Jalankan simulasi/perekaman lokal di background thread yang aman."""
-
     def __init__(
         self,
         data_dir: str = "data",
