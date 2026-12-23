@@ -2,9 +2,7 @@ from abc import ABC, abstractmethod
 from datetime import datetime
 import uuid
 
-
 class BaseReport(ABC):
-
     def __init__(self, reporter_alias: str = "Anonim"):
         self.__report_id: str = f"AMR-{uuid.uuid4().hex[:8].upper()}"
         self.__created_at: str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
