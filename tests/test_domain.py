@@ -39,7 +39,6 @@ from services.storage_handler import EncryptedVault, GameSaveStore
 from township.app import LIGHTHOUSE_TOAST, SILENT_ALERT_TOAST, App
 from township.world import Building, Game, LIGHTHOUSE_KIND, LIGHTHOUSE_LABEL
 
-
 class DomainTestBase(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.mkdtemp(prefix="amara-test-")
@@ -56,7 +55,6 @@ class DomainTestBase(unittest.TestCase):
 
     def primary(self):
         return self.controller.process_pin_entry("250826")
-
 
 class PinSecurityTests(DomainTestBase):
     def test_primary_and_duress_modes(self):
@@ -86,7 +84,6 @@ class PinSecurityTests(DomainTestBase):
         with self.assertRaises(InvalidPinFormatError):
             self.controller.vault.configure_pins("250826", "250826")
 
-
 class CryptoAndStorageTests(DomainTestBase):
     def test_crypto_roundtrip(self):
         cipher = VaultCipher("rahasia")
@@ -115,7 +112,6 @@ class CryptoAndStorageTests(DomainTestBase):
             file.write("{not valid json")
         with self.assertRaises(GameSaveError):
             store.load()
-
 
 class ReportTests(unittest.TestCase):
     def test_standard_report_requires_violence_type(self):
@@ -163,7 +159,6 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(restored.safe_places, ["Rumah Sari"])
         self.assertEqual(restored.code_word, "mercusuar")
 
-
 class ControllerTests(DomainTestBase):
     def test_locked_submit_is_rejected(self):
         report = StandardAnonymousReport(["Fisik"], "Kejadian yang cukup panjang.")
@@ -207,7 +202,6 @@ class ControllerTests(DomainTestBase):
             SilentEmergencyAlert(location=LocationCoordinate(latitude=-7.3, longitude=112.7))
         )
         self.assertEqual(payload["status"], "SIMULASI_TERSIMPAN_LOKAL")
-
 
 class GameTests(DomainTestBase):
     def test_game_state_save_and_load(self):
@@ -258,7 +252,6 @@ class GameTests(DomainTestBase):
         self.assertEqual(restored.inventory["milk"], 7)
         self.assertTrue(restored.flags["x"])
 
-
 class DisguiseSurveyTests(unittest.TestCase):
     def test_survey_codes_stay_canonical(self):
         self.assertEqual([item["code"] for item in SURVEY_TYPES], list(CANONICAL_VIOLENCE_TYPES))
@@ -285,7 +278,6 @@ class DisguiseSurveyTests(unittest.TestCase):
         result = append_urgency_note("x" * 2000, SURVEY_URGENCY[0]["value"], CHRONOLOGY_LIMIT)
         self.assertLessEqual(len(result), CHRONOLOGY_LIMIT)
         self.assertTrue(result.endswith("."))
-
 
 class LighthouseTests(unittest.TestCase):
     def test_lighthouse_is_permanent_coastal_object(self):
@@ -351,7 +343,6 @@ class LighthouseTests(unittest.TestCase):
         self.assertTrue(payload["simulation"])
         self.assertGreater(app.lighthouse_flash, 0.0)
 
-
 class SunTriggerTests(unittest.TestCase):
     class ImmediateRecorder:
         def __init__(self):
@@ -403,7 +394,6 @@ class SunTriggerTests(unittest.TestCase):
 
         self.assertEqual(self.recorder.starts, 1)
         self.assertEqual(len(self.app.silent_reports), 1)
-
 
 class AudioCaptureTests(unittest.TestCase):
     class FakeBackend:
@@ -491,7 +481,6 @@ class AudioCaptureTests(unittest.TestCase):
         self.assertIn("mic busy", result.error)
         self.assertTrue(backend.closed)
         self.assertTrue(os.path.exists(result.path))
-
 
 if __name__ == "__main__":
     unittest.main()
