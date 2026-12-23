@@ -2,7 +2,6 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Optional
 
-
 @dataclass
 class LocationCoordinate:
     """Data class untuk menyimpan titik koordinat GPS korban saat mode darurat."""
@@ -12,7 +11,6 @@ class LocationCoordinate:
 
     def format_gps(self) -> str:
         return f"Lat: {self.latitude}, Lon: {self.longitude} (Waktu: {self.timestamp})"
-
 
 @dataclass
 class SupportInstitution:
